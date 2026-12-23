@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
+<title>Rihla Cam</title>
+<meta name="theme-color" content="#0b0d10">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Rihla Cam">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icons/icon-180.png">
+<link rel="icon" href="icons/icon-192.png">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- Start screen -->
+<section id="start" class="screen">
+  <div class="start-inner">
+    <img src="icons/icon-192.png" alt="" class="logo">
+    <h1>Rihla Cam</h1>
+    <p class="lede">Point your camera. It tells you what to shoot, how to frame it, and whether it belongs on your Story or your feed. Works with no signal.</p>
+    <div id="offlineBox" class="offline-box">
+      <div class="bar"><i id="offlineBar"></i></div>
+      <p id="offlineText">Checking offline files…</p>
+    </div>
+    <button id="startBtn" class="primary">Start camera</button>
+    <p id="startErr" class="err" hidden></p>
+    <p class="fine">Nothing leaves your phone. Photos stay in this app until you share them.</p>
+  </div>
+</section>
+
+<!-- Camera -->
+<section id="camView" class="view">
+  <video id="cam" playsinline muted autoplay></video>
+  <canvas id="overlay"></canvas>
+
+  <div class="topbar">
+    <button id="spotChip" class="chip">📍 Finding location…</button>
+    <span id="lightChip" class="chip quiet"></span>
+  </div>
+
+  <div class="formats" role="group" aria-label="Frame format">
+    <button data-fmt="auto" class="on">Auto</button>
+    <button data-fmt="post">Post 3:4</button>
+    <button data-fmt="story">Story 9:16</button>
+  </div>
+
+  <button id="flipBtn" class="round side" aria-label="Switch camera">🔄</button>
+
+  <div class="coach">
+    <div id="verdict" class="verdict">…</div>
+    <div id="tip" class="tip">Starting the coach…</div>
+    <div id="why" class="why"></div>
+    <div class="shutter-row">
+      <button id="findBtn" class="round find" aria-label="Find the shot">✦</button>
+      <button id="shutter" class="shutter" aria-label="Take photo"><svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="46" class="track"/><circle id="ring" cx="50" cy="50" r="46" class="ring"/></svg><b id="score">–</b></button>
+      <button id="ideasBtn" class="round" aria-label="Shot ideas">💡</button>
+    </div>
+  </div>
+</section>
+
+<!-- Spots -->
+<section id="spotsView" class="view page" hidden>
+  <header><h2>Photo spots</h2>
+    <div class="seg" id="countrySeg"><button data-c="near" class="on">Near me</button><button data-c="TR">Türkiye</button><button data-c="SA">Saudi</button></div>
+  </header>
+  <div id="spotList" class="list"></div>
+</section>
+
+<!-- Shots -->
+<section id="shotsView" class="view page" hidden>
+  <header><h2>My shots</h2><p id="planLine" class="sub"></p></header>
+  <div id="plan" class="plan"></div>
+  <div id="gallery" class="gallery"></div>
+</section>
+
+<!-- Guide -->
+<section id="guideView" class="view page" hidden>
+  <header><h2>Guide</h2></header>
+  <div class="list" id="guide"></div>
+</section>
+
+<nav id="nav" hidden>
+  <button data-v="camView" class="on">📷<span>Camera</span></button>
+  <button data-v="spotsView">📍<span>Spots</span></button>
+  <button data-v="shotsView">🖼️<span>My shots</span></button>
+  <button data-v="guideView">📖<span>Guide</span></button>
+</nav>
+
+<!-- Sheets -->
+<div id="sheet" class="sheet" hidden><div class="sheet-card"><button class="close" id="sheetClose" aria-label="Close">✕</button><div id="sheetBody"></div></div></div>
+<div id="toast" class="toast" hidden></div>
+
+<script src="spots.js"></script>
+<script type="module" src="app.js"></script>
+</body>
+</html>
